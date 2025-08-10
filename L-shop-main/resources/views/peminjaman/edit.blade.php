@@ -1,0 +1,46 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <h1>Edit Peminjaman</h1>
+    <form action="{{ route('peminjaman.update', $peminjaman->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+        <div class="mb-3">
+            <label>Nama Anggota</label>
+            <select name="anggota_id" class="form-control" required>
+                <option value="">Pilih Anggota</option>
+                @foreach($anggotas as $anggota)
+                    <option value="{{ $anggota->id }}" {{ $peminjaman->anggota_id == $anggota->id ? 'selected' : '' }}>{{ $anggota->nama }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Judul Buku</label>
+            <select name="buku_id" class="form-control" required>
+                <option value="">Pilih Buku</option>
+                @foreach($bukus as $buku)
+                    <option value="{{ $buku->id }}" {{ $peminjaman->buku_id == $buku->id ? 'selected' : '' }}>{{ $buku->judul }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Tanggal Pinjam</label>
+            <input type="date" name="tanggal_pinjam" class="form-control" value="{{ $peminjaman->tanggal_pinjam }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Tanggal Kembali</label>
+            <input type="date" name="tanggal_kembali" class="form-control" value="{{ $peminjaman->tanggal_kembali }}">
+        </div>
+        <div class="mb-3">
+            <label>Status</label>
+            <select name="status" class="form-control" required>
+                <option value="dipinjam" {{ $peminjaman->status == 'dipinjam' ? 'selected' : '' }}>Dipinjam</option>
+                <option value="dikembalikan" {{ $peminjaman->status == 'dikembalikan' ? 'selected' : '' }}>Dikembalikan</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="{{ route('peminjaman.index') }}" class="btn btn-secondary">Kembali</a>
+    </form>
+</div>
+@endsection
